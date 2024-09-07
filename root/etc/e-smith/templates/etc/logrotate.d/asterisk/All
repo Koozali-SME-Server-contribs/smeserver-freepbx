@@ -1,0 +1,36 @@
+/var/log/asterisk/messages
+/var/log/asterisk/event_log
+/var/log/asterisk/queue_log
+/var/log/asterisk/full
+/var/log/asterisk/security
+/var/log/asterisk/freepbx.log
+/var/log/asterisk/freepbx_security.log
+/var/log/asterisk/ucp_err.log
+/var/log/asterisk/ucp_out.log
+/var/log/asterisk/cdr-csv/Master.csv
+/var/log/asterisk/warnings 
+/var/log/asterisk/misdn.log 
+/var/log/asterisk/backup.log
+/var/log/asterisk/backup-*.log
+/var/log/asterisk/freepbx_dbug
+/var/log/asterisk/core-fastagi_out.log
+/var/log/asterisk/core-calltransfer-monitor_err.log
+/var/log/asterisk/core-calltransfer-monitor_out.log
+\{
+    missingok
+    notifempty
+    compress
+    compressoptions -T0
+    compresscmd /usr/bin/xz
+    compressext .xz
+    uncompresscmd /usr/bin/unxz
+    daily
+    rotate 365
+    su asterisk asterisk
+    create 0640 asterisk asterisk
+    sharedscripts
+    postrotate
+        /usr/sbin/asterisk -rx 'logger reload' >/dev/null 2>/dev/null || true
+    endscript
+\}
+

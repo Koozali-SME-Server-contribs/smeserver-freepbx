@@ -1,0 +1,13 @@
+[directories]
+astetcdir => /etc/asterisk
+astmoddir => { return '/usr/lib64/asterisk/modules' if -d '/usr/lib64/asterisk/modules';
+               return '/usr/lib/asterisk/modules' if -d '/usr/lib/asterisk/modules'; }
+astvarlibdir => /var/lib/asterisk
+astdatadir => { return '/var/lib/asterisk' if -d '/var/lib/asterisk/documentation' ;
+		return '/usr/share/asterisk' if -d  '/usr/share/asterisk/documentation';}
+astagidir => /var/lib/asterisk/agi-bin
+astspooldir => /var/spool/asterisk
+astrundir => /var/run/asterisk
+astlogdir => /var/log/asterisk
+
+

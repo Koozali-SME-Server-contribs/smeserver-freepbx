@@ -1,0 +1,2 @@
+asterisk-sound*:any:chown asterisk:asterisk -R /usr/share/asterisk/sounds
+asterisk-moh-opsound:any:chown asterisk:asterisk -R /usr/share/asterisk/sounds

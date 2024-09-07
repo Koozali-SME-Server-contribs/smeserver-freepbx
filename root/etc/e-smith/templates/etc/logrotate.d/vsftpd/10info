@@ -1,0 +1,1 @@
+# /var/log/xferlog already handled in /etc/logrotate.d/proftpd

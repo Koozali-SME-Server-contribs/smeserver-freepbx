@@ -1,0 +1,16 @@
+
+<Directory /opt/freepbx/>
+        Options +followSymlinks
+{
+  my $key                 = "freepbx";
+  my $pool_name           = lc $key;
+  my $version             = ( $freepbx{PHPVersion} eq '74' )? '74' : '56';
+  $OUT .="
+	<FilesMatch .php\$>
+        	SetHandler \"proxy:unix:/var/run/php-fpm/php${version}-${pool_name}.sock|fcgi://localhost\"
+	</FilesMatch>\n";
+}
+        AllowOverride All
+	Require host  127.0.0.1
+</Directory>
+

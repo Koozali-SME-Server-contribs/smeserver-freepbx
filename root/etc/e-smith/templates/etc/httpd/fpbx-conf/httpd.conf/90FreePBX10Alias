@@ -1,0 +1,4 @@
+
+Alias /freepbx /opt/freepbx/
+Alias /ucp /opt/freepbx/ucp/
+

@@ -1,0 +1,12 @@
+[MySQL-{ ${freepbx}{CdrDbName} || 'asteriskcdrdb' }]
+Description=MySQL connection to '{ ${freepbx}{CdrDbName} || 'asteriskcdrdb' }' database
+driver=MySQL
+server=localhost
+database={ ${freepbx}{CdrDbName} || 'asteriskcdrdb' }
+Port=3306
+Socket=/var/lib/mysql/mysql.sock
+option=3
+Charset=utf8
+User = { ${freepbx}{DbUser} || 'freepbxuser'}
+Password = { ${freepbx}{DbPassword} || 'freepbxuser'}
+
