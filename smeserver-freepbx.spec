@@ -4,7 +4,7 @@
 
 #%define fpbxversion 2.5.0
 %define version	14
-%define release 15
+%define release 16
 %define name smeserver-freepbx
 
 Summary: Asterisk web GUI
@@ -18,7 +18,7 @@ Source: %{name}-%{version}.tar.xz
 BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
 URL: http://www.freepbx.org/
 
-BuildRequires:	e-smith-devtools
+BuildRequires: smeserver-devtools
 BuildRequires:	tar
 
 Requires: mariadb
@@ -38,7 +38,7 @@ Requires: /usr/sbin/asterisk
 #Requires: dahdi-linux
 Requires: sox
 Requires: mod_auth_tkt
-Requires: e-smith-base
+Requires: smeserver-base
 Requires: freepbx-src
 Requires: asterisk-sounds-core-en-ulaw  
 Requires: asterisk-voicemail
@@ -61,7 +61,7 @@ Requires: asterisk-sounds-core-en-alaw asterisk-sounds-core-en-g722 asterisk-sou
 # Requires: asterisk-sounds-core-fr-alaw asterisk-sounds-core-fr-g722 asterisk-sounds-core-fr-g729 asterisk-sounds-core-fr-gsm asterisk-sounds-core-fr-siren14 asterisk-sounds-core-fr-siren7 asterisk-sounds-core-fr-sln16 asterisk-sounds-core-fr-ulaw asterisk-sounds-core-fr-wav
 # Requires:  asterisk-sounds-core-it-alaw asterisk-sounds-core-it-g722 asterisk-sounds-core-it-g729 asterisk-sounds-core-it-gsm asterisk-sounds-core-it-siren14 asterisk-sounds-core-it-siren7 asterisk-sounds-core-it-sln16 asterisk-sounds-core-it-ulaw asterisk-sounds-core-it-wav
 # Requires: asterisk-sounds-core-es-alaw asterisk-sounds-core-es-g722 asterisk-sounds-core-es-g729 asterisk-sounds-core-es-gsm asterisk-sounds-core-es-siren14 asterisk-sounds-core-es-siren7 asterisk-sounds-core-es-sln16 asterisk-sounds-core-es-ulaw asterisk-sounds-core-es-wav
-Requires: e-smith-apache >= 2.6.0-19
+Requires: smeserver-apache >= 2.6.0-19
 Requires: smeserver-php >= 3.0.0-43
 #Buildarch: noarch
 AutoReqProv: no
@@ -73,6 +73,9 @@ This package provide the integration of FreePBX on SME Server.
 
 
 %changelog
+* Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 14-16.sme
+- Fix e-smith references in smeserver-freepbx [SME: 12732]
+
 * Sat Sep 07 2024 cvs2git.sh aka Brian Read <brianr@koozali.org> 14-15.sme
 - Roll up patches and move to git repo [SME: 12338]
 
