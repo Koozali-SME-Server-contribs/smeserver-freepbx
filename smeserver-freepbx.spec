@@ -3,9 +3,11 @@
 # Name: Daniel Berteaud
 
 #%define fpbxversion 2.5.0
-%define version	14
-%define release 16
+%define version	16
+%define release 1
 %define name smeserver-freepbx
+# no debugsourcefiles.list 
+%global debug_package %{nil}
 
 Summary: Asterisk web GUI
 Name: %{name}
@@ -24,10 +26,6 @@ BuildRequires:	tar
 Requires: mariadb
 Requires: nodejs >= 10
 Requires: jq
-# freepbx 14 requires php56
-Requires: php56-php-pear php56-php-cgi php56-php-common php56-php-curl php56-php-mbstring php56-php-gd php56-php-mysql php56-php-gettext php56-php-bcmath php56-php-zip php56-php-xml php56-php-imap php56-php-json php56-php-process php56-php-snmp
-# freepbx 15 and 16
-Requires: php74-php-pear php74-php-cgi php74-php-common php74-php-curl php74-php-mbstring php74-php-gd php74-php-mysql php74-php-gettext php74-php-bcmath php74-php-zip php74-php-xml php74-php-imap php74-php-json php74-php-process php74-php-snmp
 # freepbx 16
 Requires: php80-php-pear php80-php-cgi php80-php-common php80-php-curl php80-php-mbstring php80-php-gd php80-php-mysql php80-php-gettext php80-php-bcmath php80-php-zip php80-php-xml php80-php-imap php80-php-json php80-php-process php80-php-snmp
 
@@ -73,6 +71,9 @@ This package provide the integration of FreePBX on SME Server.
 
 
 %changelog
+* Sun Feb 22 2026 Jean-Philippe Pialasse <jpp@koozali.org> 16-1.sme
+- first version for SME11 /el8
+
 * Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 14-16.sme
 - Fix e-smith references in smeserver-freepbx [SME: 12732]
 
