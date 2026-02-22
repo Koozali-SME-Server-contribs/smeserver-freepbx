@@ -4,7 +4,7 @@
 
 #%define fpbxversion 2.5.0
 %define version	16
-%define release 1
+%define release 3
 %define name smeserver-freepbx
 # no debugsourcefiles.list 
 %global debug_package %{nil}
@@ -38,27 +38,46 @@ Requires: sox
 Requires: mod_auth_tkt
 Requires: smeserver-base
 Requires: freepbx-src
-Requires: asterisk-sounds-core-en-ulaw  
-Requires: asterisk-voicemail
-Requires: asterisk-configs
-#SME10
-Requires: asterisk-mysql asterisk-odbc asterisk-pjsip asterisk-sip  asterisk-festival asterisk-moh-opsound asterisk-snmp asterisk-mp3 asterisk-sounds-core-en asterisk-moh-opsound
-Requires: asterisk-voicemail-plain
-# conlicts with imap asterisk-voicemail-odbc asterisk-voicemail-plain 
 Requires: ffmpeg
 Requires: mpg123
-Requires: mysql-connector-odbc
+#Requires: mysql-connector-odbc missing in SME11
+Requires: mariadb-connector-odbc
 Requires: unixODBC
-Requires: asterisk-odbc
-Requires: lame
+Requires: lame 
 Requires: xz
-Requires: asterisk-ael asterisk-iax2 asterisk-fax asterisk-ldap asterisk-misdn
-Requires: MySQL-python opus nmap icu vsftpd libicu-devel gcc-c++
-Requires: asterisk-moh-opsound-alaw asterisk-moh-opsound-g722 asterisk-moh-opsound-g729 asterisk-moh-opsound-gsm asterisk-moh-opsound-siren14 asterisk-moh-opsound-siren7 asterisk-moh-opsound-sln16 asterisk-moh-opsound-ulaw asterisk-moh-opsound-wav
-Requires: asterisk-sounds-core-en-alaw asterisk-sounds-core-en-g722 asterisk-sounds-core-en-g729 asterisk-sounds-core-en-gsm asterisk-sounds-core-en-siren14 asterisk-sounds-core-en-siren7 asterisk-sounds-core-en-sln16 asterisk-sounds-core-en-ulaw asterisk-sounds-core-en-wav
-# Requires: asterisk-sounds-core-fr-alaw asterisk-sounds-core-fr-g722 asterisk-sounds-core-fr-g729 asterisk-sounds-core-fr-gsm asterisk-sounds-core-fr-siren14 asterisk-sounds-core-fr-siren7 asterisk-sounds-core-fr-sln16 asterisk-sounds-core-fr-ulaw asterisk-sounds-core-fr-wav
-# Requires:  asterisk-sounds-core-it-alaw asterisk-sounds-core-it-g722 asterisk-sounds-core-it-g729 asterisk-sounds-core-it-gsm asterisk-sounds-core-it-siren14 asterisk-sounds-core-it-siren7 asterisk-sounds-core-it-sln16 asterisk-sounds-core-it-ulaw asterisk-sounds-core-it-wav
-# Requires: asterisk-sounds-core-es-alaw asterisk-sounds-core-es-g722 asterisk-sounds-core-es-g729 asterisk-sounds-core-es-gsm asterisk-sounds-core-es-siren14 asterisk-sounds-core-es-siren7 asterisk-sounds-core-es-sln16 asterisk-sounds-core-es-ulaw asterisk-sounds-core-es-wav
+#Requires: MySQL-python not avbailable on el8
+Requires: python3-mysql
+Requires: opus nmap icu vsftpd libicu-devel gcc-c++
+
+# All asterisk 18 rpms
+# Requires: asterisk asterisk-ael asterisk-alsa asterisk-calendar asterisk-corosync asterisk-curl asterisk-dahdi  asterisk-fax asterisk-festival asterisk-hep asterisk-iax2 asterisk-ices asterisk-jack
+# Requires: asterisk-ldap asterisk-lua asterisk-mgcp asterisk-minivm asterisk-mobile asterisk-mp3 asterisk-mysql asterisk-odbc asterisk-ooh323 asterisk-oss asterisk-phone asterisk-pjsip asterisk-portaudio
+# Requires: asterisk-postgresql asterisk-radius asterisk-sip asterisk-skinny asterisk-snmp asterisk-sqlite asterisk-tds asterisk-unistim asterisk-voicemail asterisk-voicemail-imap asterisk-voicemail-odbc asterisk-xmpp
+
+# Debugging 
+# Requires: asterisk-debuginfo asterisk-devel
+
+# Conflicts with voicemail - has to be removed
+# asterisk-mwi-external
+
+# Rpms installed with 13 and 16 we can use for 18
+Requires: asterisk asterisk-ael asterisk-fax asterisk-festival asterisk-iax2 asterisk-ldap 
+# asterisk-mysql from tucny  requires mysql8.0 incompatible with mariadb 11.4
+Requires: asterisk-mp3  asterisk-odbc asterisk-pjsip asterisk-sip asterisk-snmp asterisk-voicemail
+Requires: asterisk-voicemail-imap asterisk-voicemail-odbc
+# which conflicts with (used in SME10) Requires: asterisk-voicemail-plain
+
+# From asterisk-common
+Requires: asterisk-moh-opsound asterisk-moh-opsound-alaw asterisk-moh-opsound-g722 asterisk-moh-opsound-g729 asterisk-moh-opsound-gsm asterisk-moh-opsound-siren14 asterisk-moh-opsound-siren7 asterisk-moh-opsound-sln16 asterisk-moh-opsound-ulaw asterisk-moh-opsound-wav
+Requires: asterisk-sounds-core-en asterisk-sounds-core-en-alaw asterisk-sounds-core-en-g722 asterisk-sounds-core-en-g729 asterisk-sounds-core-en-gsm asterisk-sounds-core-en-siren14 asterisk-sounds-core-en-siren7 asterisk-sounds-core-en-sln16 asterisk-sounds-core-en-ulaw asterisk-sounds-core-en-wav
+# non English
+# Requires: asterisk-sounds-core-fr asterisk-sounds-core-fr-alaw asterisk-sounds-core-fr-g722 asterisk-sounds-core-fr-g729 asterisk-sounds-core-fr-gsm asterisk-sounds-core-fr-siren14 asterisk-sounds-core-fr-siren7 asterisk-sounds-core-fr-sln16 asterisk-sounds-core-fr-ulaw asterisk-sounds-core-fr-wav
+# Requires:  asterisk-sounds-core-it asterisk-sounds-core-it-alaw asterisk-sounds-core-it-g722 asterisk-sounds-core-it-g729 asterisk-sounds-core-it-gsm asterisk-sounds-core-it-siren14 asterisk-sounds-core-it-siren7 asterisk-sounds-core-it-sln16 asterisk-sounds-core-it-ulaw asterisk-sounds-core-it-wav
+# Requires: asterisk-sounds-core-es asterisk-sounds-core-es-alaw asterisk-sounds-core-es-g722 asterisk-sounds-core-es-g729 asterisk-sounds-core-es-gsm asterisk-sounds-core-es-siren14 asterisk-sounds-core-es-siren7 asterisk-sounds-core-es-sln16 asterisk-sounds-core-es-ulaw asterisk-sounds-core-es-wav
+
+# usually provided by asterisk, not provided by epel version
+Requires: asterisk-configs
+
 Requires: smeserver-apache >= 2.6.0-19
 Requires: smeserver-php >= 3.0.0-43
 #Buildarch: noarch
@@ -71,8 +90,12 @@ This package provide the integration of FreePBX on SME Server.
 
 
 %changelog
-* Sun Feb 22 2026 Jean-Philippe Pialasse <jpp@koozali.org> 16-1.sme
+* Sun Feb 22 2026 Jean-Philippe Pialasse <jpp@koozali.org> 16-3.sme
+- make it working for SME11  [SME: 13444]
+
+* Sun Feb 22 2026 Jean-Philippe Pialasse <jpp@koozali.org> 16-2.sme
 - first version for SME11 /el8
+- update asterisk requirement to allow version 18 [SME: 12363]
 
 * Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 14-16.sme
 - Fix e-smith references in smeserver-freepbx [SME: 12732]

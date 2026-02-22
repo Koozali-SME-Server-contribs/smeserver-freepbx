@@ -10,6 +10,7 @@
 <Location /freepbx/admin>
         AuthType Basic
         TKTAuthLoginURL /server-common/cgi-bin/login
+        TKTAuthIgnoreIP on
         Require user admin {getUsersList('freepbx');}
 {
         my $ManagerTimeout = ${'httpd-admin'}{ManagerTimeout} || "30m";

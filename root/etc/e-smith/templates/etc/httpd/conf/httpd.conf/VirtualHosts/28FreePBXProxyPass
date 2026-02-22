@@ -17,9 +17,8 @@
             $OUT .= "    ProxyPass /ucp http://127.0.0.1:${'httpd-fpbx'}{TCPPort}/ucp\n";
             $OUT .= "    ProxyPassReverse /ucp http://127.0.0.1:${'httpd-fpbx'}{TCPPort}/ucp\n";
         }
-        foreach my $url qw(recordings){
-	    $OUT .= "    RewriteRule ^/$url(.*|\$) /freepbx/$url\$1 [L,R]\n";
-        }
+        my $url="recordings";
+	      $OUT .= "    RewriteRule ^/$url(.*|\$) /freepbx/$url\$1 [L,R]\n";
 
         $OUT .=<<"HERE";
 

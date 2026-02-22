@@ -27,7 +27,7 @@ then
   # FILE STORE
   ############
   # check local space is defined, if not do it kvstore_FreePBX_modules_Filestore
-  filestore=$(echo 'SELECT `id` FROM `kvstore_FreePBX_modules_Filestore`  WHERE `key` LIKE "path" and `val` LIKE "/home/e-smith/files/freepbx/"'| mysql -u root  freepbxdb -s)
+  filestore=$(echo 'SELECT `id` FROM `kvstore_FreePBX_modules_Filestore`  WHERE `key` LIKE "path" and `val` LIKE "/home/e-smith/files/freepbx/"'| mariadb -u root  freepbxdb -s)
   if [ -z $filestore ] ; then
     filestore=$(/usr/bin/uuidgen)
     echo "creating new filestore id $filestore"
@@ -35,12 +35,12 @@ then
    echo "filestore $filestore will be used"
   fi
     # we need existing  servers value to update it 
-    servers=$(echo 'SELECT `val` FROM `kvstore_FreePBX_modules_Filestore`  WHERE `key` LIKE "servers" and `id` LIKE "noid"'| mysql -u root  freepbxdb -s)
+    servers=$(echo 'SELECT `val` FROM `kvstore_FreePBX_modules_Filestore`  WHERE `key` LIKE "servers" and `id` LIKE "noid"'| mariadb -u root  freepbxdb -s)
     servers=$(echo $servers| jq '.  |= . + {"'$filestore'" : { "id": "'$filestore'","name": "Local Storage","desc": "Storage location for backups", "driver": "Local" }}')
-    mysql -e "use $DBNAME; INSERT INTO \`kvstore_FreePBX_modules_Filestore\` (\`key\`, \`val\`, \`type\`, \`id\`) VALUES
+    mariadb -e "use $DBNAME; INSERT INTO \`kvstore_FreePBX_modules_Filestore\` (\`key\`, \`val\`, \`type\`, \`id\`) VALUES
      ('servers', '$servers', 'json-arr', 'noid')
      ON DUPLICATE KEY UPDATE val=VALUES(val);"
-    mysql -e "use $DBNAME; INSERT INTO \`kvstore_FreePBX_modules_Filestore\` (\`key\`, \`val\`, \`type\`, \`id\`) VALUES
+    mariadb -e "use $DBNAME; INSERT INTO \`kvstore_FreePBX_modules_Filestore\` (\`key\`, \`val\`, \`type\`, \`id\`) VALUES
      ('name', 'Local Storage', NULL, '$filestore'),
      ('desc', 'Storage location for backups', NULL, '$filestore'),
      ('path', '/home/e-smith/files/freepbx/', NULL, '$filestore'),
@@ -52,12 +52,12 @@ then
   # BACKUP
   ###########
   # check Default-backup exists, if not set it, else update it
-  backupid=$(echo 'SELECT `id` FROM `kvstore_FreePBX_modules_Backup` WHERE `key` LIKE "backup_name" and `val` LIKE "Default-backup"'| mysql -u root  freepbxdb -s)
+  backupid=$(echo 'SELECT `id` FROM `kvstore_FreePBX_modules_Backup` WHERE `key` LIKE "backup_name" and `val` LIKE "Default-backup"'| mariadb -u root  freepbxdb -s)
   if [ -z $backupid ] ; then
     backupid=$(/usr/bin/uuidgen)
     echo "creating new backup id $backupid"
 
-    mysql -e "use $DBNAME; CREATE TABLE IF NOT EXISTS \`kvstore_FreePBX_modules_Backup\` (
+    mariadb -e "use $DBNAME; CREATE TABLE IF NOT EXISTS \`kvstore_FreePBX_modules_Backup\` (
   \`key\` char(255) NOT NULL,
   \`val\` varchar(4096) DEFAULT NULL,
   \`type\` char(16) DEFAULT NULL,
@@ -70,14 +70,14 @@ then
     ##TODO SELECT * FROM `kvblobstore` WHERE `uuid` LIKE 'a9fe727b-fc4c-40c4-ad45-bcabd075302a' 
     ### TODO : list modules enabled and populate
     blobstore=$(/usr/bin/uuidgen)
-    mysql -e "use $DBNAME;INSERT INTO kvstore_FreePBX_modules_Backup (\`key\`, \`val\`, \`type\`, \`id\`) VALUES 
+    mariadb -e "use $DBNAME;INSERT INTO kvstore_FreePBX_modules_Backup (\`key\`, \`val\`, \`type\`, \`id\`) VALUES 
     ('backup_items', '$blobstore', 'blob', '$backupid')
     ON DUPLICATE KEY UPDATE val=VALUES(val);"
     # create an empty blob store, it seems to not be a problem to actually run the backup
-    mysql -e "use $DBNAME;INSERT INTO kvblobstore (\`uuid\`, \`type\`, \`content\`) VALUES 
+    mariadb -e "use $DBNAME;INSERT INTO kvblobstore (\`uuid\`, \`type\`, \`content\`) VALUES 
     ('$blobstore', NULL, '');" || exit 1
     # we do this only if the other did not failed to avoid hitting one existing uuid
-    mysql -e "use $DBNAME;INSERT INTO kvstore_FreePBX_modules_Backup (\`key\`, \`val\`, \`type\`, \`id\`) VALUES 
+    mariadb -e "use $DBNAME;INSERT INTO kvstore_FreePBX_modules_Backup (\`key\`, \`val\`, \`type\`, \`id\`) VALUES 
     ('backup_items', '$blobstore', 'blob', '$backupid')
     ON DUPLICATE KEY UPDATE val=VALUES(val);"
 
@@ -85,7 +85,7 @@ then
     echo "Updating backup $backupid"
   fi
 
-    mysql -e "use $DBNAME;INSERT INTO kvstore_FreePBX_modules_Backup (\`key\`, \`val\`, \`type\`, \`id\`) VALUES
+    mariadb -e "use $DBNAME;INSERT INTO kvstore_FreePBX_modules_Backup (\`key\`, \`val\`, \`type\`, \`id\`) VALUES
 ('backup_name', 'Default-backup', NULL, '$backupid'),
 ('backup_description', 'Default SME PBX backup; automatically installed', NULL, '$backupid'),
 ('backup_email', 'admin', NULL, '$backupid'),
@@ -161,20 +161,20 @@ then
 ON DUPLICATE KEY UPDATE val=VALUES(val);"
 
 # TODO update 
-#mysql -e "use $DBNAME;INSERT INTO kvstore_FreePBX_modules_Backup (\`key\`, \`val\`, \`type\`, \`id\`) VALUES 
+#mariadb -e "use $DBNAME;INSERT INTO kvstore_FreePBX_modules_Backup (\`key\`, \`val\`, \`type\`, \`id\`) VALUES 
 #('backup_items', 'a9fe727b-fc4c-40c4-ad45-bcabd075302a', 'blob', '$backupid')
 #ON DUPLICATE KEY UPDATE val=VALUES(val);"
 
 elif [[ $version -lt 15 ]] ; then
   # set first backup as the one for SME way
   # set destination
-  mysql -e "use $DBNAME;UPDATE backup_server_details set value = '/home/e-smith/files/freepbx' WHERE server_id = 1;"
+  mariadb -e "use $DBNAME;UPDATE backup_server_details set value = '/home/e-smith/files/freepbx' WHERE server_id = 1;"
   # set info for backup 1
   #data = a:1:{s:10:"created_by";s:11:"install.php";}
-  mysql -e "use $DBNAME;INSERT INTO backup (\`id\`, \`name\`, \`description\` ,  \`immortal\` ,\`data\`, \`email\`   )  VALUES (1, 'Default backup', 'Default SME PBX backup; automatically installed', 'true','', 'admin' ) ON DUPLICATE KEY UPDATE   \`description\` = 'Default SME PBX backup; automatically installed',  \`immortal\` = 'true', \`email\` = 'admin' , \`name\`= 'Default backup' ;" 2>/dev/null  || mysql -e "use $DBNAME;INSERT INTO backup (\`id\`, \`name\`, \`emailaddr\`   )  VALUES (1, 'SMEbackup', 'admin' ) ON DUPLICATE KEY UPDATE   \`name\` = 'SMEbackup', \`emailaddr\` = 'admin' ;" 
+  mariadb -e "use $DBNAME;INSERT INTO backup (\`id\`, \`name\`, \`description\` ,  \`immortal\` ,\`data\`, \`email\`   )  VALUES (1, 'Default backup', 'Default SME PBX backup; automatically installed', 'true','', 'admin' ) ON DUPLICATE KEY UPDATE   \`description\` = 'Default SME PBX backup; automatically installed',  \`immortal\` = 'true', \`email\` = 'admin' , \`name\`= 'Default backup' ;" 2>/dev/null  || mariadb -e "use $DBNAME;INSERT INTO backup (\`id\`, \`name\`, \`emailaddr\`   )  VALUES (1, 'SMEbackup', 'admin' ) ON DUPLICATE KEY UPDATE   \`name\` = 'SMEbackup', \`emailaddr\` = 'admin' ;" 
   
-  mysql -e "use $DBNAME;ALTER TABLE backup_details ADD UNIQUE uniq ( \`backup_id\` , \`key\` , \`index\` ) ;"
-  mysql -e "use $DBNAME;INSERT INTO backup_details (\`backup_id\`, \`key\`, \`index\`, \`value\`) VALUES
+  mariadb -e "use $DBNAME;ALTER TABLE backup_details ADD UNIQUE uniq ( \`backup_id\` , \`key\` , \`index\` ) ;"
+  mariadb -e "use $DBNAME;INSERT INTO backup_details (\`backup_id\`, \`key\`, \`index\`, \`value\`) VALUES
     (1, 'delete_time_type', '', 'days'),
     (1, 'delete_amount', '', '2'),
     (1, 'desc', '', 'Default SME PBX backup; automatically installed'),
@@ -190,10 +190,10 @@ elif [[ $version -lt 15 ]] ; then
     (1, 'email', '', 'admin'),
     (1, 'emailfailonly', '', '1'),
     (1, 'storage_servers', '0', '1') ON DUPLICATE KEY UPDATE  \`value\`=VALUES(\`value\`) ;"
-  mysql -e "use $DBNAME;ALTER TABLE backup_details DROP INDEX uniq;"
+  mariadb -e "use $DBNAME;ALTER TABLE backup_details DROP INDEX uniq;"
   # set what to backup
-  mysql -e "use $DBNAME;ALTER TABLE backup_items ADD UNIQUE \`uniq\` ( \`backup_id\` , \`type\` , \`path\` ( 15 ) ) ;"
-  mysql -e "use freepbxdb;INSERT INTO backup_items (\`backup_id\`, \`type\`, \`path\`, \`exclude\`) VALUES
+  mariadb -e "use $DBNAME;ALTER TABLE backup_items ADD UNIQUE \`uniq\` ( \`backup_id\` , \`type\` , \`path\` ( 15 ) ) ;"
+  mariadb -e "use freepbxdb;INSERT INTO backup_items (\`backup_id\`, \`type\`, \`path\`, \`exclude\`) VALUES
     (1, 'dir', '/etc/dahdi', 'a:0:{}'),
     (1, 'dir', '__ASTSPOOLDIR__/voicemail', 'a:0:{}'),
     (1, 'mysql', 'server-2', 'a:0:{}'),
@@ -203,7 +203,7 @@ elif [[ $version -lt 15 ]] ; then
     (1, 'dir', '__AMPWEBROOT__', 'a:0:{}'),
     (1, 'dir', '__AMPBIN__', 'a:0:{}'),
     (1, 'dir', '/tftpboot', 'a:0:{}') ON DUPLICATE KEY UPDATE  \`exclude\`=VALUES(\`exclude\`) ;";
-  mysql -e "use $DBNAME;ALTER TABLE backup_items DROP INDEX \`uniq\` ;"
+  mariadb -e "use $DBNAME;ALTER TABLE backup_items DROP INDEX \`uniq\` ;"
 fi
 
 # make sure all perms are ok for backup

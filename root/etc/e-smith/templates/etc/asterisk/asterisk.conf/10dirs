@@ -7,7 +7,7 @@ astdatadir => { return '/var/lib/asterisk' if -d '/var/lib/asterisk/documentatio
 		return '/usr/share/asterisk' if -d  '/usr/share/asterisk/documentation';}
 astagidir => /var/lib/asterisk/agi-bin
 astspooldir => /var/spool/asterisk
-astrundir => /var/run/asterisk
+astrundir => /run/asterisk
 astlogdir => /var/log/asterisk
 
 

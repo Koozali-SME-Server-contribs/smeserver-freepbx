@@ -7,25 +7,25 @@ CDRDBNAME=$(/sbin/e-smith/db configuration getprop freepbx CdrDbName)
 MANAGERPASSWORD=$(/sbin/e-smith/db configuration getprop freepbx ManagerPassword)
 DomainName=$(/sbin/e-smith/db configuration get DomainName)
 
-if [ $(mysqlshow | grep -c $DBNAME) -lt 1 ]; then
-        mysql -e "create database $DBNAME CHARACTER SET utf8 COLLATE utf8_unicode_ci  ;"
-        mysql -e "grant all privileges on $DBNAME.* to '$DBUSER'@'localhost' identified by '$DBPASS';"
-        mysql -e 'flush privileges;'
+if [ $(mariadb-show | grep -c $DBNAME) -lt 1 ]; then
+        mariadb -e "create database $DBNAME CHARACTER SET utf8 COLLATE utf8_unicode_ci  ;"
+        mariadb -e "grant all privileges on $DBNAME.* to '$DBUSER'@'localhost' identified by '$DBPASS';"
+        mariadb -e 'flush privileges;'
 
         if [ -e /usr/share/freepbx/sql/asterisk.sql ]; then
-                mysql $DBNAME < /usr/share/freepbx/sql/asterisk.sql
+                mariadb $DBNAME < /usr/share/freepbx/sql/asterisk.sql
         else
                 echo "Error: file /usr/share/freepbx/sql/asterisk.sql doesn't exists"
                 exit 1
         fi
 fi
 
-if [ $(mysqlshow | grep -c $CDRDBNAME) -lt 1 ]; then
-        mysql -e "create database $CDRDBNAME CHARACTER SET utf8 COLLATE utf8_unicode_ci  ;"
-        mysql -e "grant all privileges on $CDRDBNAME.* to '$DBUSER'@'localhost' identified by '$DBPASS';"
-        mysql -e 'flush privileges;'
+if [ $(mariadb-show | grep -c $CDRDBNAME) -lt 1 ]; then
+        mariadb -e "create database $CDRDBNAME CHARACTER SET utf8 COLLATE utf8_unicode_ci  ;"
+        mariadb -e "grant all privileges on $CDRDBNAME.* to '$DBUSER'@'localhost' identified by '$DBPASS';"
+        mariadb -e 'flush privileges;'
         if [ -e /usr/share/freepbx/sources/freepbx/installlib/SQL/cdr.sql ]; then
-                mysql $CDRDBNAME < /usr/share/freepbx/sources/freepbx/installlib/SQL/cdr.sql
+                mariadb $CDRDBNAME < /usr/share/freepbx/sources/freepbx/installlib/SQL/cdr.sql
         else
                 echo "Error: file /usr/share/freepbx/sources/freepbx/installlib/SQL/cdr.sql doesn't exists"
                 exit 1
@@ -33,8 +33,8 @@ if [ $(mysqlshow | grep -c $CDRDBNAME) -lt 1 ]; then
 fi
 
 # set user and passwords
-/usr/bin/mysql $DBNAME -e "INSERT INTO \`admin\` (\`variable\`, \`value\`) VALUES ('email', 'admin\@$DomainName') ON DUPLICATE KEY UPDATE \`value\` = 'admin\@$DomainName';"
-/usr/bin/mysql $DBNAME -e "INSERT INTO \`ampusers\` (\`username\`, \`password_sha1\`, \`extension_low\`, \`extension_high\`, \`deptname\`, \`sections\`) VALUES
+/usr/bin/mariadb $DBNAME -e "INSERT INTO \`admin\` (\`variable\`, \`value\`) VALUES ('email', 'admin\@$DomainName') ON DUPLICATE KEY UPDATE \`value\` = 'admin\@$DomainName';"
+/usr/bin/mariadb $DBNAME -e "INSERT INTO \`ampusers\` (\`username\`, \`password_sha1\`, \`extension_low\`, \`extension_high\`, \`deptname\`, \`sections\`) VALUES
 ('admin', sha1('$MANAGERPASSWORD '), '', '', '', 0x2a) ON DUPLICATE KEY UPDATE \`password_sha1\` = sha1('$ManagerPassword ');"
 
 # Chown dir to allow user asterisk to create its files
@@ -55,13 +55,10 @@ if [ ! -d /opt/freepbx/admin ]; then
     mkdir -p /opt/freepbx
     # we need the right php version available
     version=$(/usr/bin/rpm -q freepbx-src --qf "%{version}"|cut -d. -f1)
-    php="/usr/bin/php56"
-    if [[ $version -ge 16 ]]
+    php="/usr/bin/php74"
+    if [[ $version -ge 17 ]]
     then
-      php="/usr/bin/php74"
-    elif [[ $version -le 15 ]]
-    then
-      php="/usr/bin/php56"
+      php="/usr/bin/php82"
     fi
     ln -sf $php /usr/sbin/php
     ln -sf $php /usr/local/sbin/php
