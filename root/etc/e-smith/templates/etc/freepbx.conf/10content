@@ -1,0 +1,10 @@
+$amp_conf['AMPDBUSER'] = '{${freepbx}{DbUser}}';
+$amp_conf['AMPDBPASS'] = '{${freepbx}{DbPassword}}';
+$amp_conf['AMPDBHOST'] = 'localhost';
+$amp_conf['AMPDBPORT'] = '3306';
+$amp_conf['AMPDBSOCK'] = '/var/lib/mysql/mysql.sock';
+$amp_conf['AMPDBNAME'] = '{${freepbx}{DbName}}';
+$amp_conf['AMPDBENGINE'] = 'mysql';
+$amp_conf['datasource'] = ''; //for sqlite3
+
+require_once('/opt/freepbx/admin/bootstrap.php');

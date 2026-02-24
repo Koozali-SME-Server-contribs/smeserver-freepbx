@@ -6,22 +6,14 @@ use esmith::Build::CreateLinks  qw(:all);
 safe_symlink("/usr/bin/php74", "root/usr/sbin/php");
 safe_symlink("/usr/bin/php74", "root/usr/local/sbin/php");
 
-#safe_symlink("../daemontools" , 'root/etc/rc.d/init.d/supervise/httpd-fpbx');
-#safe_symlink("/var/service/httpd-fpbx" , 'root/service/httpd-fpbx');
-
-# Panel links
-
-panel_link("freepbx", 'manager');
-#panel_link("fop", 'manager');
-
 # Events links
-
 my $event = 'freepbx-update';
 templates2events("/etc/asterisk/asterisk.conf", qw(freepbx-update bootstrap-console-save));
 templates2events("/etc/asterisk/cdr_mysql.conf", qw(freepbx-update bootstrap-console-save));
 templates2events("/etc/asterisk/manager.conf", qw(freepbx-update bootstrap-console-save));
 templates2events("/etc/logrotate.d/asterisk", qw(freepbx-update bootstrap-console-save));
 templates2events("/etc/odbc.ini", qw(freepbx-update bootstrap-console-save));
+templates2events("/etc/freepbx.conf", qw(freepbx-update bootstrap-console-save));
 templates2events("/etc/httpd/conf/httpd.conf", $event);
 templates2events("/etc/httpd/fpbx-conf/httpd.conf", qw(freepbx-update bootstrap-console-save conf-userpanel));
 templates2events("/etc/e-smith/sql/init/30freepbx_mysql_create_database", qw(freepbx-update bootstrap-console-save));
@@ -47,16 +39,10 @@ safe_symlink("reload", "root/etc/e-smith/events/logrotate/services2adjust/httpd-
 
 safe_symlink("reload", "root/etc/e-smith/events/conf-userpanel/services2adjust/httpd-fpbx");
 
-# Create empty files
-#safe_touch("root/etc/e-smith/events/logrotate/logfiles2timestamp/var/log/httpd/fpbx_access_log");
-#safe_touch("root/etc/e-smith/events/logrotate/logfiles2timestamp/var/log/httpd/fpbx_error_log");
-#safe_touch("root/var/service/httpd-fpbx/down");
-
 # Create empty directories
 system("/bin/mkdir -p root/var/service/httpd-fpbx/supervise");
 system("/bin/mkdir -p root/var/service/httpd-fpbx/log/supervise");
 system("/bin/mkdir -p root/var/log/httpd-fpbx");
-
 
 ## systemd install/update
 $event = 'smeserver-freepbx-update';
@@ -71,6 +57,7 @@ templates2events("/etc/e-smith/sql/init/30freepbx_mysql_create_database", $event
 templates2events("/etc/opt/remi/php74/php-fpm.d/www.conf", $event);
 templates2events("/etc/opt/remi/php82/php-fpm.d/www.conf", $event);
 templates2events("/etc/odbc.ini", $event);
+templates2events("/etc/freepbx.conf", $event);
 
 event_link("freepbx-checkinstall", $event, "10");
 event_link("freepbx-checkinstall-backup", $event, "11");

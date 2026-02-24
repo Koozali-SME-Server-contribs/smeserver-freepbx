@@ -8,7 +8,7 @@ if ($PHP_VERSION eq $PHPVersion){
     my $memory_limit = ($freepbx{MemoryLimit} || '512M');
     $memory_limit .= 'M' if ($memory_limit =~ m/^\d+$/);
     my $open_basedir= $freepbx{PHPBaseDir} || '';
-    $open_basedir = "/usr/share/freepbx:/var/lib/freepbx:/var/log/freepbx/:/var/lib/php/freepbx:/home/e-smith/files/freepbx:/dev/urandom:/proc/meminfo:$open_basedir";
+    $open_basedir = "/usr/share/freepbx:/var/lib/freepbx:/var/log/freepbx/:/var/lib/php/freepbx:/home/e-smith/files/freepbx:/dev/urandom:/proc/meminfo:/usr/bin/lame:/usr/bin/ffmpeg:/usr/bin/sox:/usr/bin/mpg123:$open_basedir";
     my $id = 'freepbx';
     my $max_children = $freepbx{'PHPmaxChildren'} || 15;
     my $min_spare_servers = $freepbx{'PHPminServers'} || 3;

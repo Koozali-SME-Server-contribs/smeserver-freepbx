@@ -71,7 +71,7 @@ if [ ! -d /opt/freepbx/admin ]; then
 	echo "Installing FreePBX..." >> /root/freepbx_install.log
 	echo "a" |$php --define sys_temp_dir=/var/spool/asterisk/tmp/ --define allow_url_fopen=1 --define memory_limit=256M /usr/share/freepbx/sources/freepbx/install --webroot="/opt/freepbx" \
 		--dbengine="mysql" --dbname="freepbxdb" --dbuser="freepbxuser" --dbpass="$DBPASS" -n \
-		--cdrdbname="$CDRDBNAME" --astmoddir=/usr/lib64/asterisk/modules/ \
+		--cdrdbname="$CDRDBNAME" --astmoddir=/usr/lib64/asterisk/modules/ --astrundir=/run/asterisk \
 		--astagidir=/usr/share/asterisk/agi-bin/ --ampsbin=/usr/sbin --ampcgibin=/opt/freepbx/cgi-bin \
 		>> /root/freepbx_install.log 2>&1
 	else
