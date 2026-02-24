@@ -26,8 +26,10 @@ BuildRequires:	tar
 Requires: mariadb
 Requires: nodejs >= 10
 Requires: jq
-# freepbx 16
-Requires: php80-php-pear php80-php-cgi php80-php-common php80-php-curl php80-php-mbstring php80-php-gd php80-php-mysql php80-php-gettext php80-php-bcmath php80-php-zip php80-php-xml php80-php-imap php80-php-json php80-php-process php80-php-snmp
+# freepbx 16 needs php74, some basic support of php80, but modules migth fails
+Requires: php74-php-pear php74-php-cgi php74-php-common php74-php-curl php74-php-mbstring php74-php-gd php74-php-mysql php74-php-gettext php74-php-bcmath php74-php-zip php74-php-xml php74-php-imap php74-php-json php74-php-process php74-php-snmp
+# freepbx 17 will support 8.1 and 8.2
+Requires: php82-php-pear php82-php-cgi php82-php-common php82-php-curl php82-php-mbstring php82-php-gd php82-php-mysql php82-php-gettext php82-php-bcmath php82-php-zip php82-php-xml php82-php-imap php82-php-json php82-php-process php82-php-snmp
 
 Requires: httpd
 Requires: php-pear
