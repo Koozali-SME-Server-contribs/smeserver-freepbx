@@ -4,7 +4,7 @@
 
 #%define fpbxversion 2.5.0
 %define version	16
-%define release 4
+%define release 5
 %define name smeserver-freepbx
 # no debugsourcefiles.list 
 %global debug_package %{nil}
@@ -92,8 +92,9 @@ This package provide the integration of FreePBX on SME Server.
 
 
 %changelog
-* Wed Feb 25 2026 Jean-Philippe Pialasse <jpp@koozali.org> 16-4.sme
+* Wed Feb 25 2026 Jean-Philippe Pialasse <jpp@koozali.org> 16-5.sme
 - php-fpm template update [SME: 13444]
+- fix tmp and session folder
 
 * Sun Feb 22 2026 Jean-Philippe Pialasse <jpp@koozali.org> 16-3.sme
 - make it working for SME11  [SME: 13444]
@@ -426,7 +427,6 @@ perl createlinks
 %install
 rm -rf $RPM_BUILD_ROOT
 
-%{__mkdir_p} $RPM_BUILD_ROOT/var/lib/php/fpbx-session
 %{__mkdir_p} $RPM_BUILD_ROOT/var/log/freepbx
 
 (cd root   ; find . -depth -print | cpio -dump $RPM_BUILD_ROOT)
@@ -442,11 +442,10 @@ rm -rf $RPM_BUILD_ROOT
 	--file /var/lib/asterisk/bin/genzaptelconf 'attr(0750,root,root)' \
 	--file /usr/share/asterisk/agi-bin/trunk_alert_mail.agi 'attr(0750,asterisk,asterisk)' \
 	--file /etc/logrotate.d/asterisk 'config(noreplace)' \
-        --dir /var/lib/php/fpbx-session 'attr(0770,root,asterisk)' \
 	--file /usr/sbin/safe_asterisk  'attr(0755,root,root)' \
         --dir /var/log/freepbx 'attr(0770,root,asterisk)' \
 	--dir /var/lib/php/freepbx/sessions 'attr(0770,root,asterisk)' \
-        --dir /var/lib/php/freepbx/temp 'attr(0770,root,asterisk)' \
+        --dir /var/lib/php/freepbx/tmp 'attr(0770,root,asterisk)' \
 |grep -v '/var/lib/asterisk$'| grep -v '/etc/asterisk$' \
 	 > %{name}-%{version}-%{release}-filelist
 

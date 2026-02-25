@@ -102,19 +102,19 @@ fi
 ln -sf /usr/sbin/e-smith/fwconsole /usr/sbin/fwconsole 
 ln -sf /usr/sbin/e-smith/fwconsole /usr/local/sbin/fwconsole
 version=$(/usr/bin/xmllint --xpath 'string(/module/version)' /opt/freepbx/admin/modules/core/module.xml|cut -d. -f1)
-php="56"
-if [[ $version -ge 16 ]]
+php="74"
+if [[ $version -ge 17 ]]
 then
   #version we have is not fully compatible, need newer source
-  php="74"
-elif [[ $version -le 15 ]]
-then
-  php="56"
+  php="82"
 fi
 forcephp=$(/sbin/e-smith/db configuration getprop freepbx PHPVersion  2>/dev/null || echo $php )
 php=$forcephp
 ln -sf /usr/bin/php$php /usr/sbin/php
 ln -sf /usr/bin/php$php /usr/local/sbin/php
+
+# allow soundlang to uplaod as asterisk
+chmod g+w /usr/share/asterisk/sounds
 
 # update modules
 /usr/sbin/e-smith/fwconsole ma upgrade framework 2>/dev/null
