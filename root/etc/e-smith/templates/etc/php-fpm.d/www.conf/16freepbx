@@ -56,9 +56,9 @@ php_admin_flag[file_uploads] = on
 php_admin_flag[session.cookie_httponly] = on
 
 ; Needed so that the #!/usr/bin/env php shebang will point to the correct PHP version
-env[PATH] = /opt/remi/php{{ fpbx_php_version }}/root/usr/bin:/opt/remi/php{{ fpbx_php_version }}/root/usr/sbin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin
-;env[http_proxy] = {{ system_proxy }}
-;env[https_proxy] = {{ system_proxy }}
+env[PATH] = /opt/remi/php$PHPVersion/root/usr/bin:/opt/remi/php$PHPVersion/root/usr/sbin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin
+;env[http_proxy] = $system_proxy
+;env[https_proxy] = $system_proxy
 ;env[no_proxy] =
 _EOF
 

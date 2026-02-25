@@ -4,7 +4,7 @@
 
 #%define fpbxversion 2.5.0
 %define version	16
-%define release 3
+%define release 4
 %define name smeserver-freepbx
 # no debugsourcefiles.list 
 %global debug_package %{nil}
@@ -92,6 +92,9 @@ This package provide the integration of FreePBX on SME Server.
 
 
 %changelog
+* Wed Feb 25 2026 Jean-Philippe Pialasse <jpp@koozali.org> 16-4.sme
+- php-fpm template update [SME: 13444]
+
 * Sun Feb 22 2026 Jean-Philippe Pialasse <jpp@koozali.org> 16-3.sme
 - make it working for SME11  [SME: 13444]
 
