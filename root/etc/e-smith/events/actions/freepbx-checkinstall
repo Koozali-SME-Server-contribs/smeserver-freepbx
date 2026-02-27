@@ -74,6 +74,8 @@ if [ ! -d /opt/freepbx/admin ]; then
 		--cdrdbname="$CDRDBNAME" --astmoddir=/usr/lib64/asterisk/modules/ --astrundir=/run/asterisk \
 		--astagidir=/usr/share/asterisk/agi-bin/ --ampsbin=/usr/sbin --ampcgibin=/opt/freepbx/cgi-bin \
 		>> /root/freepbx_install.log 2>&1
+	# install has messed up the file, removing the socket line
+	/sbin/e-smith/expand-template /etc/freepbx.conf
 	else
 		echo "error: /usr/share/freepbx/sources/freepbx/ doesn't exists" 
 		exit 1
@@ -121,7 +123,7 @@ chmod g+w /usr/share/asterisk/sounds
 /usr/sbin/e-smith/fwconsole ma upgrade core 2>/dev/null
 /usr/sbin/e-smith/fwconsole ma upgradeall -R standard -R extended 2>/dev/null
 /usr/sbin/e-smith/fwconsole ma refreshsignatures 2>/dev/null
-/usr/sbin/e-smith/fwconsole ma downloadinstall userman certman arimanager 2>/dev/null
+/usr/sbin/e-smith/fwconsole ma downloadinstall pm2 userman certman arimanager 2>/dev/null
 /usr/sbin/e-smith/fwconsole ma downloadinstall ucp 2>/dev/null
 
 exit 0 

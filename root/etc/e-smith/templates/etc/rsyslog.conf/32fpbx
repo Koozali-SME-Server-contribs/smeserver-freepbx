@@ -1,0 +1,2 @@
+# FreePBX service unit
+:programname, isequal, "FreePBX" stop

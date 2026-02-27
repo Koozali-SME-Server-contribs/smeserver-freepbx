@@ -21,7 +21,7 @@ templates2events("/etc/opt/remi/php74/php-fpm.d/www.conf", $event);
 templates2events("/etc/opt/remi/php82/php-fpm.d/www.conf", $event);
 
 event_link("freepbx-checkinstall", $event, "10");
-event_link("freepbx-checkinstall-backup", $event, "11");
+event_link("freepbx-checkinstall-backup", $event, "91");
 event_link("freepbx-amportal.conf", $event, "91");
 event_link("freepbx-clean-crontab", $event, "40");
 event_link("freepbx-cron", $event, "40");
@@ -30,8 +30,9 @@ event_link("freepbx-dump-astdb", "pre-backup", "30");
 event_link("freepbx-backup", "pre-backup", "31");
 
 safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/mysql.init");
-safe_symlink("sigusr1", "root/etc/e-smith/events/$event/services2adjust/httpd-e-smith");
-safe_symlink("sigusr1", "root/etc/e-smith/events/$event/services2adjust/httpd-fpbx");
+safe_symlink("reload", "root/etc/e-smith/events/$event/services2adjust/httpd-e-smith");
+safe_symlink("reload", "root/etc/e-smith/events/$event/services2adjust/httpd-fpbx");
+safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/freepbx");
 safe_symlink("reload-or-restart", "root/etc/e-smith/events/$event/services2adjust/php74-php-fpm");
 safe_symlink("reload-or-restart", "root/etc/e-smith/events/$event/services2adjust/php82-php-fpm");
 
@@ -51,6 +52,7 @@ templates2events("/etc/asterisk/cdr_mysql.conf", $event);
 templates2events("/etc/asterisk/manager.conf", $event);
 templates2events("/etc/logrotate.d/asterisk", $event);
 templates2events("/etc/logrotate.d/vsftpd", $event);
+templates2events("/etc/syslog.conf", $event);
 templates2events("/etc/httpd/conf/httpd.conf", $event);
 templates2events("/etc/httpd/fpbx-conf/httpd.conf", $event);
 templates2events("/etc/e-smith/sql/init/30freepbx_mysql_create_database", $event);
@@ -60,14 +62,16 @@ templates2events("/etc/odbc.ini", $event);
 templates2events("/etc/freepbx.conf", $event);
 
 event_link("freepbx-checkinstall", $event, "10");
-event_link("freepbx-checkinstall-backup", $event, "11");
+event_link("freepbx-checkinstall-backup", $event, "91");
 event_link("freepbx-amportal.conf", $event, "91");
 event_link("freepbx-clean-crontab", $event, "40");
 event_link("freepbx-cron", $event, "40");
 
 safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/mysql.init");
-safe_symlink("sigusr1", "root/etc/e-smith/events/$event/services2adjust/httpd-e-smith");
-safe_symlink("sigusr1", "root/etc/e-smith/events/$event/services2adjust/httpd-fpbx");
+safe_symlink("reload", "root/etc/e-smith/events/$event/services2adjust/httpd-e-smith");
+safe_symlink("reload", "root/etc/e-smith/events/$event/services2adjust/httpd-fpbx");
+safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/freepbx");
+safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/rsyslog");
 safe_symlink("reload-or-restart", "root/etc/e-smith/events/$event/services2adjust/php82-php-fpm");
 safe_symlink("reload-or-restart", "root/etc/e-smith/events/$event/services2adjust/php74-php-fpm");
 #action needed in case we have a systemd unit

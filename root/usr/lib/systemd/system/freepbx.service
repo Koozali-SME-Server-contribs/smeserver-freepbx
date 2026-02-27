@@ -7,8 +7,8 @@ Type=forking
 
 ExecStartPre=/sbin/e-smith/service-status freepbx
 
-ExecStart=/usr/sbin/fwconsole start -q
-ExecStop=/usr/sbin/fwconsole stop -q
+ExecStart=/usr/sbin/fwconsole start -q 
+ExecStop=/usr/sbin/fwconsole stop --immediate -q
 ExecReload=/usr/sbin/fwconsole reload -q
 SyslogIdentifier=FreePBX
 Restart=on-failure
