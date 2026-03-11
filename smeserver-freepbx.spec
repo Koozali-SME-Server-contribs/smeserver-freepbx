@@ -2,9 +2,8 @@
 # Authority: vip-ire
 # Name: Daniel Berteaud
 
-#%define fpbxversion 2.5.0
 %define version	16
-%define release 7
+%define release 9
 %define name smeserver-freepbx
 # no debugsourcefiles.list 
 %global debug_package %{nil}
@@ -92,6 +91,9 @@ This package provide the integration of FreePBX on SME Server.
 
 
 %changelog
+* Wed Mar 11 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 16-9.sme
+- revert some cleanups in spec file
+- fix s/sessions/session/
 
 * Wed Mar 11 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 16-8.sme
 - cleanup spec file and push new build
@@ -118,7 +120,7 @@ This package provide the integration of FreePBX on SME Server.
 
 * Sat Sep 07 2024 BogusDateBot
 - Eliminated rpmbuild "bogus date" warnings due to inconsistent weekday,
-- by assuming the date is correct and changing the weekday.
+  by assuming the date is correct and changing the weekday.
 
 * Mon Apr 22 2024 Jean-Philippe Pialasse <jpp@koozali.org> 14-14.sme
 - some logs not rotated [SME: 12506]
@@ -146,7 +148,7 @@ This package provide the integration of FreePBX on SME Server.
 
 * Wed Dec 07 2022 Jean-Philippe Pialasse <tests@pialasse.com> 14-7.sme
 - fix voicemail not visible in UCP [SME: 12254]
-- force asterisk-voicemail-plain
+  force asterisk-voicemail-plain
 
 * Fri Nov 18 2022 Jean-Philippe Pialasse <tests@pialasse.com> 14-6.sme
 - fix creation of folder preventing migration [SME: 12226]
@@ -173,18 +175,18 @@ This package provide the integration of FreePBX on SME Server.
 * Wed Nov 10 2021 Jean-Philippe Pialasse <tests@pialasse.com> 13-17.sme
 - first import to SME10 [SME: 11613]
 - make it Freepbx 14 compatible [SME: 10705]
-- add dependencies for SME10 mariadb nodejs >= 10 php70*
-- remove missing rpms asterisk-sounds-extra-en-ulaw asterisk-resample asterisk-addons
-- remove double owned folders /etc/asterisk /var/lib/asterisk
-- systemd ready for asterisk(disabled), freepbx, httpd-fpbx
-- smeserver-freepbx-update event created NEED TEST
-- php70-php-fpm fragment 
-- update httpd-fpbx template for php-fpm use
-- update httpd-e-smith to use php-fpm for fpbx
-- update install script for php74 
-- add a copy of safe_asterisk
-- create php folders and set rights
-- improve logrotate
+  add dependencies for SME10 mariadb nodejs >= 10 php70*
+  remove missing rpms asterisk-sounds-extra-en-ulaw asterisk-resample asterisk-addons
+  remove double owned folders /etc/asterisk /var/lib/asterisk
+  systemd ready for asterisk(disabled), freepbx, httpd-fpbx
+  smeserver-freepbx-update event created NEED TEST
+  php70-php-fpm fragment 
+  update httpd-fpbx template for php-fpm use
+  update httpd-e-smith to use php-fpm for fpbx
+  update install script for php74 
+  add a copy of safe_asterisk
+  create php folders and set rights
+  improve logrotate
 
 * Mon Jan 20 2020 Jean-Philipe Pialasse <tests@pialasse.com> 13-16.sme
 - add required modules to enable cel and cdr logging and search [SME: 10620]
@@ -291,7 +293,7 @@ This package provide the integration of FreePBX on SME Server.
 
 * Fri May 06 2016 Jean-Philipe Pialasse <tests@pialasse.com> 0.1-36.sme
 - adapt script to  fpbx13 and asterisk 13 [SME: 9495]
-- change Requires Requires:"%"{_libdir}/asterisk/modules/app_addon_sql_mysql.so to
+- change Requires Requires: %{_libdir}/asterisk/modules/app_addon_sql_mysql.so to
 - Requires: asterisk-addons as this is the paquet providing it, and it changed name to app_mysql.so
 
 * Fri May 06 2016 Jean-Philipe Pialasse <tests@pialasse.com> 0.1-35.sme
@@ -302,7 +304,7 @@ This package provide the integration of FreePBX on SME Server.
 - first import to SME9 [SME: 9495]
 
 * Sun May 12 2013 JP Pialasse <tests@pialasse.com> 0.1-33.sme
-- buildarch removed in order to find the correct "%"{_libdir}/asterisk/modules/app_addon_sql_mysql.so 
+- buildarch removed in order to find the correct %{_libdir}/asterisk/modules/app_addon_sql_mysql.so 
 
 * Thu Oct 20 2011 Daniel B. <daniel@firewall-services.com> 0.1-32.sme
 - Protect by locations (so other alias can be defined to protect with LL::NG for example)
@@ -326,8 +328,8 @@ This package provide the integration of FreePBX on SME Server.
 
 * Mon Feb 22 2010 Daniel B. <daniel@firewall-services.com> [0.1-26]
 - Remove hard-coded dependencies on asterisk and asterisk-addons14
-- Depends now on asterisk binary and app_addon_sql_mysql.so files
-- (so it can work with asterisk or asterisk14)
+  Depends now on asterisk binary and app_addon_sql_mysql.so files
+  (so it can work with asterisk or asterisk14)
 
 * Mon Feb 15 2010 Daniel B. <daniel@firewall-services.com> [0.1-25]
 - Remove /etc/logrotate.d/asterisk which is now included in asterisk14
@@ -340,11 +342,11 @@ This package provide the integration of FreePBX on SME Server.
 
 * Tue Oct 06 2009 Daniel B. <daniel@firewall-services.com> [0.1-22]
 - include /opt/freepbx/admin/functions.inc.php in freepbx-dump-astdb
-- action script for FreePBX 2.6 compatibility
+  action script for FreePBX 2.6 compatibility
 
 * Tue May 19 2009 Daniel B. <daniel@firewall-services.com> [0.1-21]
 - Add CHECKREFERER=FALSE in amportal.conf to repvent error message in some 
-- modules (due to the ProxyPass configuration)
+  modules (due to the ProxyPass configuration)
 
 * Tue Apr 28 2009 Daniel B. <daniel@firewall-services.com> [0.1-20]
 - Fix CDR db password in cdr_mysql.conf template
@@ -397,8 +399,8 @@ This package provide the integration of FreePBX on SME Server.
 
 * Thu Nov 20 2008 Daniel B. <daniel@firewall-services.com> [0.1-6]
 - Use AdminPanels props so access can be configured using 
-- smeserver-userpanels contrib. AdminUsers and FopUsers 
-- props aren't used anymore
+  smeserver-userpanels contrib. AdminUsers and FopUsers 
+  props aren't used anymore
 
 * Wed Nov 19 2008 Daniel B. <daniel@firewall-services.com> [0.1-5]
 - add logrotate default config file for asterisk's logs
@@ -439,22 +441,22 @@ rm -rf $RPM_BUILD_ROOT
 (cd root   ; find . -depth -print | cpio -dump $RPM_BUILD_ROOT)
 /sbin/e-smith/genfilelist $RPM_BUILD_ROOT \
   --file /sbin/e-smith/fwconsole 'attr(0755,root,root)' \
-  --file /usr/share/freepbx/scripts/uninstall.sh 'attr(0750,root,root)' \
-  --file /usr/share/freepbx/scripts/restore-astdb.php 'attr(0750,root,root)' \
-  --dir /var/service/httpd-fpbx 'attr(01755,root,root)' \
-  --dir /var/service/httpd-fpbx/supervise 'attr(0700,root,root)' \
-  --dir /var/service/httpd-fpbx/log 'attr(0755,root,root)' \
-  --file /var/service/httpd-fpbx/log/run 'attr(0755,root,root)' \
-  --dir /var/service/httpd-fpbx/log/supervise 'attr(0700,root,root)' \
-  --file /var/lib/asterisk/bin/genzaptelconf 'attr(0750,root,root)' \
-  --file /usr/share/asterisk/agi-bin/trunk_alert_mail.agi 'attr(0750,asterisk,asterisk)' \
-  --file /etc/logrotate.d/asterisk 'config(noreplace)' \
-  --file /usr/sbin/safe_asterisk  'attr(0755,root,root)' \
+	--file /usr/share/freepbx/scripts/uninstall.sh 'attr(0750,root,root)' \
+	--file /usr/share/freepbx/scripts/restore-astdb.php 'attr(0750,root,root)' \
+	--dir /var/service/httpd-fpbx 'attr(01755,root,root)' \
+	--dir /var/service/httpd-fpbx/supervise 'attr(0700,root,root)' \
+	--dir /var/service/httpd-fpbx/log 'attr(0755,root,root)' \
+	--file /var/service/httpd-fpbx/log/run 'attr(0755,root,root)' \
+	--dir /var/service/httpd-fpbx/log/supervise 'attr(0700,root,root)' \
+	--file /var/lib/asterisk/bin/genzaptelconf 'attr(0750,root,root)' \
+	--file /usr/share/asterisk/agi-bin/trunk_alert_mail.agi 'attr(0750,asterisk,asterisk)' \
+	--file /etc/logrotate.d/asterisk 'config(noreplace)' \
+	--file /usr/sbin/safe_asterisk 'attr(0755,root,root)' \
   --dir /var/log/freepbx 'attr(0770,root,asterisk)' \
-  --dir /var/lib/php/freepbx/sessions 'attr(0770,root,asterisk)' \
+	--dir /var/lib/php/freepbx/session 'attr(0770,root,asterisk)' \
   --dir /var/lib/php/freepbx/tmp 'attr(0770,root,asterisk)' \
   --ignoredir /etc/asterisk --ignoredir /var/lib/asterisk \
-  > %{name}-%{version}-%{release}-filelist
+	> %{name}-%{version}-%{release}-filelist
 
 %clean
 rm -rf $RPM_BUILD_ROOT
@@ -471,18 +473,19 @@ if [ `stat -c %U /tmp` == "asterisk"  ]; then
     chown root:root /tmp/
 fi
 if [ -f /var/log/php/freepbx/error.log ]; then
-  mv /var/log/php/freepbx/* /var/log/freepbx/  >& /dev/null || :
+    mv /var/log/php/freepbx/* /var/log/freepbx/ >& /dev/null || :
 fi
 
 %preun
 if [ $1 = 0 ] ; then
-  /usr/bin/systemctl stop  freepbx  >& /dev/null || :
+    /usr/bin/systemctl stop  freepbx  >& /dev/null || :
 fi
 true
+
 %postun
 if [ $1 = 0 ] ; then
-   #remove cron for asterisk on uninstallation to avoid noise
-   /usr/bin/crontab -u asterisk -r  >& /dev/null || :
+    #remove cron for asterisk on uninstallation to avoid noise
+    /usr/bin/crontab -u asterisk -r  >& /dev/null || :
 fi
 true
 
