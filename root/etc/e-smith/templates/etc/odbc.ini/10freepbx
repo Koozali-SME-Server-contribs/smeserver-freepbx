@@ -1,6 +1,6 @@
 [MySQL-{ ${freepbx}{CdrDbName} || 'asteriskcdrdb' }]
 Description=MySQL connection to '{ ${freepbx}{CdrDbName} || 'asteriskcdrdb' }' database
-driver=MySQL
+driver=MariaDB
 server=localhost
 database={ ${freepbx}{CdrDbName} || 'asteriskcdrdb' }
 Port=3306

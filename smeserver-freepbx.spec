@@ -2,10 +2,10 @@
 # Authority: vip-ire
 # Name: Daniel Berteaud
 
-%define version	16
-%define release 9
+%define version 16
+%define release 10
 %define name smeserver-freepbx
-# no debugsourcefiles.list 
+# no debugsourcefiles.list
 %global debug_package %{nil}
 
 Summary: Asterisk web GUI
@@ -44,7 +44,7 @@ Requires: mpg123
 #Requires: mysql-connector-odbc missing in SME11
 Requires: mariadb-connector-odbc
 Requires: unixODBC
-Requires: lame 
+Requires: lame
 Requires: xz
 #Requires: MySQL-python not avbailable on el8
 Requires: python3-mysql
@@ -55,14 +55,14 @@ Requires: opus nmap icu vsftpd libicu-devel gcc-c++
 # Requires: asterisk-ldap asterisk-lua asterisk-mgcp asterisk-minivm asterisk-mobile asterisk-mp3 asterisk-mysql asterisk-odbc asterisk-ooh323 asterisk-oss asterisk-phone asterisk-pjsip asterisk-portaudio
 # Requires: asterisk-postgresql asterisk-radius asterisk-sip asterisk-skinny asterisk-snmp asterisk-sqlite asterisk-tds asterisk-unistim asterisk-voicemail asterisk-voicemail-imap asterisk-voicemail-odbc asterisk-xmpp
 
-# Debugging 
+# Debugging
 # Requires: asterisk-debuginfo asterisk-devel
 
 # Conflicts with voicemail - has to be removed
 # asterisk-mwi-external
 
 # Rpms installed with 13 and 16 we can use for 18
-Requires: asterisk asterisk-ael asterisk-fax asterisk-festival asterisk-iax2 asterisk-ldap 
+Requires: asterisk asterisk-ael asterisk-fax asterisk-festival asterisk-iax2 asterisk-ldap
 # asterisk-mysql from tucny  requires mysql8.0 incompatible with mariadb 11.4
 Requires: asterisk-mp3 asterisk-odbc asterisk-pjsip asterisk-sip asterisk-snmp asterisk-voicemail
 Requires: asterisk-voicemail-imap asterisk-voicemail-odbc
@@ -91,6 +91,10 @@ This package provide the integration of FreePBX on SME Server.
 
 
 %changelog
+* Tue Mar 17 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 16-10.sme
+- Fix database logging connection errors [SME: 13444]
+- Add amportal.conf templates
+
 * Wed Mar 11 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 16-9.sme
 - revert some cleanups in spec file
 - fix s/sessions/session/
@@ -127,10 +131,10 @@ This package provide the integration of FreePBX on SME Server.
 - moving freepbx php error log from /var/log/php [SME: 12481]
 
 * Wed Jan 04 2023 Jean-Philippe Pialasse <tests@pialasse.com> 14-13.sme
-- fix permission denied on /usr/local/sbin/fwconsole from cron 
+- fix permission denied on /usr/local/sbin/fwconsole from cron
 
 * Wed Dec 14 2022 Jean-Philippe Pialasse <tests@pialasse.com> 14-11.sme
-- fix bugs installing FPBX 15 
+- fix bugs installing FPBX 15
 - fix amportal alerts [SME: 12259]
 - compatible FBX 16 [SME: 12276]
 - fix duplicate logrotate [SME: 12237]
@@ -180,10 +184,10 @@ This package provide the integration of FreePBX on SME Server.
   remove double owned folders /etc/asterisk /var/lib/asterisk
   systemd ready for asterisk(disabled), freepbx, httpd-fpbx
   smeserver-freepbx-update event created NEED TEST
-  php70-php-fpm fragment 
+  php70-php-fpm fragment
   update httpd-fpbx template for php-fpm use
   update httpd-e-smith to use php-fpm for fpbx
-  update install script for php74 
+  update install script for php74
   add a copy of safe_asterisk
   create php folders and set rights
   improve logrotate
@@ -249,7 +253,7 @@ This package provide the integration of FreePBX on SME Server.
 * Sat Jun 11 2016 Jean-Philipe Pialasse <tests@pialasse.com> -46.sme
 - Re-build and link to latest devtools missing config files (requires asterisk-configs) [SME: 9577]
 - Re-build and link to latest devtools recuring reconfiguration error while installing digium phone module [SME: 9575]
-- added port 5061 for tls to TCP ports [SME: 9576] 
+- added port 5061 for tls to TCP ports [SME: 9576]
 
 * Thu Jun 09 2016 Jean-Philipe Pialasse <tests@pialasse.com> -45.sme
 - Re-build and link to latest devtools wrong logrotate pattern [SME: 9516]
@@ -278,7 +282,7 @@ This package provide the integration of FreePBX on SME Server.
 * Sun May 15 2016 Jean-Philipe Pialasse <tests@pialasse.com> 0.1-41.sme
 - remove heading of /etc/asterisk/asterisk.conf [SME: 9495]
 - smeserver-freepbx-0.1-Sme9Ast13Fpbx13-3.patch
-- bump 
+- bump
 
 * Sun May 15 2016 Jean-Philipe Pialasse <tests@pialasse.com> 0.1-38.sme
 - remove expand template amportal.conf [SME: 9495]
@@ -304,7 +308,7 @@ This package provide the integration of FreePBX on SME Server.
 - first import to SME9 [SME: 9495]
 
 * Sun May 12 2013 JP Pialasse <tests@pialasse.com> 0.1-33.sme
-- buildarch removed in order to find the correct %{_libdir}/asterisk/modules/app_addon_sql_mysql.so 
+- buildarch removed in order to find the correct %{_libdir}/asterisk/modules/app_addon_sql_mysql.so
 
 * Thu Oct 20 2011 Daniel B. <daniel@firewall-services.com> 0.1-32.sme
 - Protect by locations (so other alias can be defined to protect with LL::NG for example)
@@ -345,7 +349,7 @@ This package provide the integration of FreePBX on SME Server.
   action script for FreePBX 2.6 compatibility
 
 * Tue May 19 2009 Daniel B. <daniel@firewall-services.com> [0.1-21]
-- Add CHECKREFERER=FALSE in amportal.conf to repvent error message in some 
+- Add CHECKREFERER=FALSE in amportal.conf to repvent error message in some
   modules (due to the ProxyPass configuration)
 
 * Tue Apr 28 2009 Daniel B. <daniel@firewall-services.com> [0.1-20]
@@ -398,8 +402,8 @@ This package provide the integration of FreePBX on SME Server.
 - Add a simple script to alert admin by mail on trunk errors
 
 * Thu Nov 20 2008 Daniel B. <daniel@firewall-services.com> [0.1-6]
-- Use AdminPanels props so access can be configured using 
-  smeserver-userpanels contrib. AdminUsers and FopUsers 
+- Use AdminPanels props so access can be configured using
+  smeserver-userpanels contrib. AdminUsers and FopUsers
   props aren't used anymore
 
 * Wed Nov 19 2008 Daniel B. <daniel@firewall-services.com> [0.1-5]
@@ -478,7 +482,7 @@ fi
 
 %preun
 if [ $1 = 0 ] ; then
-    /usr/bin/systemctl stop  freepbx  >& /dev/null || :
+    /usr/bin/systemctl stop freepbx  >& /dev/null || :
 fi
 true
 

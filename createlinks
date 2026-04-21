@@ -8,6 +8,7 @@ safe_symlink("/usr/bin/php74", "root/usr/local/sbin/php");
 
 # Events links
 my $event = 'freepbx-update';
+templates2events("/etc/amportal.conf", qw(freepbx-update post-upgrade));
 templates2events("/etc/asterisk/asterisk.conf", qw(freepbx-update bootstrap-console-save));
 templates2events("/etc/asterisk/cdr_mysql.conf", qw(freepbx-update bootstrap-console-save));
 templates2events("/etc/asterisk/manager.conf", qw(freepbx-update bootstrap-console-save));
