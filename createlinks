@@ -61,6 +61,7 @@ templates2events("/etc/opt/remi/php74/php-fpm.d/www.conf", $event);
 templates2events("/etc/opt/remi/php82/php-fpm.d/www.conf", $event);
 templates2events("/etc/odbc.ini", $event);
 templates2events("/etc/freepbx.conf", $event);
+templates2events("/etc/amportal.conf", $event);
 
 event_link("freepbx-checkinstall", $event, "10");
 event_link("freepbx-checkinstall-backup", $event, "91");

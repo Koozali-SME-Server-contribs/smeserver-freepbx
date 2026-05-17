@@ -7,4 +7,6 @@
 # GUI will continue to refer to these as ZAP but it will use the proper DAHDI channels.
 # This will also keep Zap Channel DIDs working.
 
+ZAP2DAHDICOMPAT={ ( -e '/usr/lib/asterisk/modules/chan_dahdi.so' ||
+                -e '/usr/lib64/asterisk/modules/chan_dahdi.so' )? 'true':'false';}
 

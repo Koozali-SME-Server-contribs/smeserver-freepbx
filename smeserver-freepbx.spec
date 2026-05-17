@@ -3,7 +3,7 @@
 # Name: Daniel Berteaud
 
 %define version 16
-%define release 10
+%define release 11
 %define name smeserver-freepbx
 # no debugsourcefiles.list
 %global debug_package %{nil}
@@ -91,6 +91,9 @@ This package provide the integration of FreePBX on SME Server.
 
 
 %changelog
+* Sun May 17 2026 Jean-Philippe Pialasse <jpp@koozali.org> 16-11.sme
+- amportal.conf templates update
+
 * Tue Mar 17 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 16-10.sme
 - Fix database logging connection errors [SME: 13444]
 - Add amportal.conf templates
