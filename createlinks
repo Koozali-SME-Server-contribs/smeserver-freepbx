@@ -2,9 +2,9 @@
 
 use esmith::Build::CreateLinks  qw(:all);
 
-# force default php to php56
-safe_symlink("/usr/bin/php74", "root/usr/sbin/php");
-safe_symlink("/usr/bin/php74", "root/usr/local/sbin/php");
+# force default php to php82 (would be 84 on SME11)
+safe_symlink("/usr/bin/php82", "root/usr/sbin/php");
+safe_symlink("/usr/bin/php82", "root/usr/local/sbin/php");
 
 # Events links
 my $event = 'freepbx-update';
@@ -71,7 +71,7 @@ event_link("freepbx-cron", $event, "40");
 
 safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/mysql.init");
 safe_symlink("reload", "root/etc/e-smith/events/$event/services2adjust/httpd-e-smith");
-safe_symlink("reload", "root/etc/e-smith/events/$event/services2adjust/httpd-fpbx");
+safe_symlink("reload-or-restart", "root/etc/e-smith/events/$event/services2adjust/httpd-fpbx");
 safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/freepbx");
 safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/rsyslog");
 safe_symlink("reload-or-restart", "root/etc/e-smith/events/$event/services2adjust/php82-php-fpm");

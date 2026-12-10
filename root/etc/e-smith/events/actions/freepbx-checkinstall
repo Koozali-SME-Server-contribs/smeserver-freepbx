@@ -126,4 +126,16 @@ chmod g+w /usr/share/asterisk/sounds
 /usr/sbin/e-smith/fwconsole ma downloadinstall pm2 userman certman arimanager 2>/dev/null
 /usr/sbin/e-smith/fwconsole ma downloadinstall ucp 2>/dev/null
 
+# to prevent freepbx.service to kill asterisk after trying to launch it 
+# because of the fork type, if asterisk has been launch here without usage of freepbx
+# ie first install : we kill asterisk now...
+if ! /usr/bin/systemctl is-active --quiet freepbx.service; then
+    /usr/sbin/fwconsole stop --immediate -q
+fi
+
+#we just installed freepbx, we need to reexpand some tempalte to have it detected the right way 
+/sbin/e-smith/expand-template /etc/opt/remi/php74/php-fpm.d/www.conf
+/sbin/e-smith/expand-template /etc/opt/remi/php82/php-fpm.d/www.conf
+/sbin/e-smith/expand-template /etc/httpd/fpbx-conf/httpd.conf
+
 exit 0 

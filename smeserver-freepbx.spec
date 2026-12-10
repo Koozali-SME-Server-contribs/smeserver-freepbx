@@ -2,8 +2,8 @@
 # Authority: vip-ire
 # Name: Daniel Berteaud
 
-%define version 16
-%define release 11
+%define version 17
+%define release 1
 %define name smeserver-freepbx
 # no debugsourcefiles.list
 %global debug_package %{nil}
@@ -64,8 +64,9 @@ Requires: opus nmap icu vsftpd libicu-devel gcc-c++
 # Rpms installed with 13 and 16 we can use for 18
 Requires: asterisk asterisk-ael asterisk-fax asterisk-festival asterisk-iax2 asterisk-ldap
 # asterisk-mysql from tucny  requires mysql8.0 incompatible with mariadb 11.4
-Requires: asterisk-mp3 asterisk-odbc asterisk-pjsip asterisk-sip asterisk-snmp asterisk-voicemail
-Requires: asterisk-voicemail-imap asterisk-voicemail-odbc
+Requires: asterisk-mp3 asterisk-odbc asterisk-pjsip asterisk-snmp asterisk-voicemail
+# only install those if you need, if you use plain, it will hide it 
+# Requires: asterisk-voicemail-imap asterisk-voicemail-odbc
 # which conflicts with (used in SME10) Requires: asterisk-voicemail-plain
 
 # From asterisk-common
@@ -77,7 +78,11 @@ Requires: asterisk-sounds-core-en asterisk-sounds-core-en-alaw asterisk-sounds-c
 # Requires: asterisk-sounds-core-es asterisk-sounds-core-es-alaw asterisk-sounds-core-es-g722 asterisk-sounds-core-es-g729 asterisk-sounds-core-es-gsm asterisk-sounds-core-es-siren14 asterisk-sounds-core-es-siren7 asterisk-sounds-core-es-sln16 asterisk-sounds-core-es-ulaw asterisk-sounds-core-es-wav
 
 # usually provided by asterisk, not provided by epel version
-Requires: asterisk-configs
+# we use Tucny's
+#Requires: asterisk-configs
+Requires: (asterisk-configs if asterisk < 21)
+Requires: asterisk >= 20
+Requires: (asterisk-sip if asterisk < 21)
 
 Requires: smeserver-apache >= 2.6.0-19
 Requires: smeserver-php >= 3.0.0-43
@@ -91,6 +96,16 @@ This package provide the integration of FreePBX on SME Server.
 
 
 %changelog
+* Wed Dec 09 2026 Jean-Philippe Pialasse <jpp@koozali.org> 17-1.sme
+- release for freepbx 17 [SME: 13444]
+  set php8.2
+  drop sip support and require only asterisk-pjsip if asterisk >20
+  do not requires asterisk-configs if asterisk >20
+- remove asterisk-voicemail-odbc asterisk-voicemail-imap deps [SME: 13606]
+  if one want them and avoid plain, then install them
+- remove nag 127.0.0.1 alert [SME: 13595]
+- stop asterisk after install [SME: 13655]
+
 * Sun May 17 2026 Jean-Philippe Pialasse <jpp@koozali.org> 16-11.sme
 - amportal.conf templates update
 

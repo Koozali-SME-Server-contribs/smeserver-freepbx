@@ -1,6 +1,12 @@
 {
 
-my $PHPVersion = ( $freepbx{PHPVersion} eq '82' )? '82' : '74';
+my $fpbx_ver = '';
+if (open my $fh, '<', '/opt/freepbx/admin/modules/framework/module.xml') {
+  while (<$fh>) { last if ($fpbx_ver) = m|<version>(\d+)|; }
+  close $fh;
+}
+
+my $PHPVersion = ($fpbx_ver eq '17') ? '82' : '74';
 if ($PHP_VERSION eq $PHPVersion){
   if (($freepbx{'status'} || 'disabled') eq 'enabled'){
     my $max_upload_size = ($freepbx{MaxUploadSize} || '100M');

@@ -1,9 +1,12 @@
 [Unit]
 Description=FreePBX VoIP Server
 Requires=mariadb.service
+After=mariadb.service network-online.target
+Conflicts=asterisk.service
 
 [Service]
 Type=forking
+RemainAfterExit=yes
 
 ExecStartPre=/sbin/e-smith/service-status freepbx
 

@@ -3,7 +3,7 @@
 DBNAME=$(/sbin/e-smith/db configuration getprop freepbx DbName)
 backuppath='/home/e-smith/files/freepbx'
 
-# check if backup module is local, enabled and running
+echo "check if backup module is local, enabled and running"
 # if not solve this...
 if [[ ! `/sbin/e-smith/fwconsole ma list|/bin/grep backup`  ]] ;then
        /sbin/e-smith/fwconsole ma download backup -R standard -R extended >/dev/null 2>&1
@@ -14,7 +14,7 @@ fi
 /sbin/e-smith/fwconsole ma enable backup  >/dev/null 2>&1
 /sbin/e-smith/fwconsole r >/dev/null
 
-# check our freepbx backup folder is there and accessible
+echo "check our freepbx backup folder is there and accessible"
 if [[ ! -d $backuppath ]] ; then
         /bin/mkdir -p $backuppath
 fi
@@ -26,7 +26,7 @@ then
   ############
   # FILE STORE
   ############
-  # check local space is defined, if not do it kvstore_FreePBX_modules_Filestore
+  echo "check local space is defined, if not iadd it to  kvstore_FreePBX_modules_Filestore"
   filestore=$(echo 'SELECT `id` FROM `kvstore_FreePBX_modules_Filestore`  WHERE `key` LIKE "path" and `val` LIKE "/home/e-smith/files/freepbx/"'| mariadb -u root  freepbxdb -s)
   if [ -z $filestore ] ; then
     filestore=$(/usr/bin/uuidgen)
@@ -51,8 +51,8 @@ then
   ###########
   # BACKUP
   ###########
-  # check Default-backup exists, if not set it, else update it
-  backupid=$(echo 'SELECT `id` FROM `kvstore_FreePBX_modules_Backup` WHERE `key` LIKE "backup_name" and `val` LIKE "Default-backup"'| mariadb -u root  freepbxdb -s)
+  echo "check Default-backup exists, if not set it, else update it"
+  backupid=$(echo 'SELECT `id` FROM `kvstore_FreePBX_modules_Backup` WHERE `key` LIKE "backup_name" and `val` LIKE "Default-backup"'| mariadb -u root  freepbxdb -s 2>/dev/null)
   if [ -z $backupid ] ; then
     backupid=$(/usr/bin/uuidgen)
     echo "creating new backup id $backupid"
@@ -167,6 +167,6 @@ ON DUPLICATE KEY UPDATE val=VALUES(val);"
 
 fi
 
-# make sure all perms are ok for backup
+echo "make sure all perms are ok for backup"
 /sbin/e-smith/fwconsole chown > /dev/null 2>&1
 

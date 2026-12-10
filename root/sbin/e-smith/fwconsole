@@ -1,9 +1,9 @@
 #!/bin/bash
-version=$(/usr/bin/xmllint --xpath 'string(/module/version)' /opt/freepbx/admin/modules/core/module.xml|cut -d. -f1)
-php="74"
-if [[ $version -ge 17 ]]
+version=$(/usr/bin/xmllint --xpath 'string(/module/version)' /opt/freepbx/admin/modules/framework/module.xml|cut -d. -f1)
+php="82"
+if [[ -n $version && $version -lt 17 ]]
 then
-  php="82"
+  php="74"
 fi
 forcephp=$(/sbin/e-smith/db configuration getprop freepbx PHPVersion 2>/dev/null || echo $php )
 php=$forcephp

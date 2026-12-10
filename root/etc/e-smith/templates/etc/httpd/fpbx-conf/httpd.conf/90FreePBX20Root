@@ -4,7 +4,13 @@
 {
   my $key                 = "freepbx";
   my $pool_name           = lc $key;
-  my $version             = ( $freepbx{PHPVersion} eq '82' )? '82' : '74';
+  my $fpbx_ver = '';
+  if (open my $fh, '<', '/opt/freepbx/admin/modules/framework/module.xml') {
+    while (<$fh>) { last if ($fpbx_ver) = m|<version>(\d+)|; }
+    close $fh;
+  }
+
+  my $version             = ($fpbx_ver eq '17') ? '82' : '74';
   $OUT .="
 	<FilesMatch .php\$>
         	SetHandler \"proxy:unix:/var/run/php-fpm/php${version}-${pool_name}.sock|fcgi://localhost\"
