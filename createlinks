@@ -53,7 +53,7 @@ templates2events("/etc/asterisk/cdr_mysql.conf", $event);
 templates2events("/etc/asterisk/manager.conf", $event);
 templates2events("/etc/logrotate.d/asterisk", $event);
 templates2events("/etc/logrotate.d/vsftpd", $event);
-templates2events("/etc/syslog.conf", $event);
+templates2events("/etc/rsyslog.conf", $event);
 templates2events("/etc/httpd/conf/httpd.conf", $event);
 templates2events("/etc/httpd/fpbx-conf/httpd.conf", $event);
 templates2events("/etc/e-smith/sql/init/30freepbx_mysql_create_database", $event);

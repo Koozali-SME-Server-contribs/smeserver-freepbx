@@ -3,7 +3,7 @@
 # Name: Daniel Berteaud
 
 %define version 17
-%define release 1
+%define release 2
 %define name smeserver-freepbx
 # no debugsourcefiles.list
 %global debug_package %{nil}
@@ -96,6 +96,10 @@ This package provide the integration of FreePBX on SME Server.
 
 
 %changelog
+* Fri Dec 11 2026 Jean-Philippe Pialasse <jpp@koozali.org> 17-2.sme
+- remove force php (fails installs)
+- better redirect install log 
+
 * Wed Dec 09 2026 Jean-Philippe Pialasse <jpp@koozali.org> 17-1.sme
 - release for freepbx 17 [SME: 13444]
   set php8.2

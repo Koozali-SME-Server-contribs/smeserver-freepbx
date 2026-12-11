@@ -5,7 +5,7 @@ if [[ -n $version && $version -lt 17 ]]
 then
   php="74"
 fi
-forcephp=$(/sbin/e-smith/db configuration getprop freepbx PHPVersion 2>/dev/null || echo $php )
-php=$forcephp
+#forcephp=$(/sbin/e-smith/db configuration getprop freepbx PHPVersion 2>/dev/null || echo $php )
+#php=$forcephp
 
 /usr/bin/php$php  --define sys_temp_dir=/var/spool/asterisk/tmp/ --define allow_url_fopen=1  /var/lib/asterisk/bin/fwconsole $@ 
