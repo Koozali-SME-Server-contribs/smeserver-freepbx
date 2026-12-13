@@ -6,7 +6,7 @@ version=$(/usr/bin/xmllint --xpath 'string(/module/version)' /opt/freepbx/admin/
 if [[ $version -ge 15 ]] 
 then
 #backup id SELECT `id` FROM `kvstore_FreePBX_modules_Backup` WHERE `key` LIKE 'backup_name' and `val` LIKE 'Default-backup';
-backupid=$(echo 'SELECT `id` FROM `kvstore_FreePBX_modules_Backup` WHERE `key` LIKE "backup_name" and `val` LIKE "Default-backup"'| mysql -u root  freepbxdb -s)
+backupid=$(echo 'SELECT `id` FROM `kvstore_FreePBX_modules_Backup` WHERE `key` LIKE "backup_name" and `val` LIKE "Default-backup"'| mariadb -u root  freepbxdb -s 2>/dev/null)
 #if backupid empty need to set one of manually backup something
   if [ -z $backupid ] ; then
      echo "missing backupid, we create the db entries"

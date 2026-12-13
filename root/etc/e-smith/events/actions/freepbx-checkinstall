@@ -69,14 +69,16 @@ if [ ! -d /opt/freepbx/admin ]; then
   echo "initial install"
   mkdir -p /opt/freepbx
 
-  export COMPOSER_NO_INTERACTION=1
-  export NO_COLOR=1
+  #export COMPOSER_NO_INTERACTION=1
+  #export NO_COLOR=1
 
   if [ -e /usr/share/freepbx/sources/freepbx/ ]; then
         cd /usr/share/freepbx/sources/freepbx/
-  {
-	echo "Starting Asterisk..." 
-        ./start_asterisk start 
+
+        echo "Starting Asterisk..."
+        ./start_asterisk start
+
+   {
 	echo ""
 	echo "Installing FreePBX..." 
 	echo "a" | setsid $php --define sys_temp_dir=/var/spool/asterisk/tmp/ --define allow_url_fopen=1 --define memory_limit=256M /usr/share/freepbx/sources/freepbx/install --webroot="/opt/freepbx" \
